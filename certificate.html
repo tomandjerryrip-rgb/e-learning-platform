@@ -1,0 +1,17 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+<button onclick="gen()">Download Certificate</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+function gen(){
+ const {jsPDF}=window.jspdf;
+ let pdf=new jsPDF();
+ pdf.text("Certificate of Completion",50,40);
+ pdf.text("Marks: "+localStorage.getItem("marks"),50,60);
+ pdf.save("certificate.pdf");
+}
+</script>
+</body>
+</html>

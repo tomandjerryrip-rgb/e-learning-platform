@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Student Panel</h2>
+<div id="quiz"></div>
+<button onclick="submit()">Submit</button>
+
+<script>
+let q=JSON.parse(localStorage.getItem('quizzes'))||[];
+let html="";
+q.forEach((x,i)=>{
+ html+=`<p>${x.question}</p><input id="a${i}">`;
+});
+quiz.innerHTML=html;
+
+function submit(){
+ let score=0;
+ q.forEach((x,i)=>{
+  if(document.getElementById('a'+i).value===x.answer)score+=10;
+ });
+ localStorage.setItem("marks",score);
+ alert("Marks: "+score);
+}
+</script>
+</body>
+</html>

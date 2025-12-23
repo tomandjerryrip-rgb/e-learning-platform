@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Teacher Panel</h2>
+
+<h3>Add Course</h3>
+<input id="course"><button onclick="addCourse()">Add</button>
+
+<h3>Add Quiz</h3>
+<input id="qcourse" placeholder="Course">
+<input id="question" placeholder="Question">
+<input id="answer" placeholder="Correct Answer">
+<button onclick="addQuiz()">Save Quiz</button>
+
+<div id="out"></div>
+
+<script>
+function addCourse(){
+ let c=JSON.parse(localStorage.getItem('courses'))||[];
+ c.push(document.getElementById('course').value);
+ localStorage.setItem('courses',JSON.stringify(c));
+ alert("Course Added");
+}
+
+function addQuiz(){
+ let q=JSON.parse(localStorage.getItem('quizzes'))||[];
+ q.push({
+  course:qcourse.value,
+  question:question.value,
+  answer:answer.value
+ });
+ localStorage.setItem('quizzes',JSON.stringify(q));
+ alert("Quiz Added");
+}
+</script>
+</body>
+</html>
